@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
@@ -10,57 +9,82 @@
   <packaging>jar</packaging>
 
   <name>Aspose.Diagram FOSS for Java</name>
-  <description>Open-source Java library for creating, loading, modifying, and saving Visio vsdx formats.</description>
+  <description>Open-source (MIT) Java library for creating, loading, editing and saving Microsoft Visio drawings, templates and stencils (VSDX, VSTX, VSSX, and VSDM, VSSM, VSTM without their macro projects): pages, shapes, text and document properties. It does not render or convert diagrams.</description>
   <url>https://github.com/aspose-diagram-foss/Aspose.Diagram-FOSS-for-Java</url>
-  
+
   <licenses>
-        <license>
-            <name>MIT License</name>
-            <url>https://github.com/aspose-diagram-foss/Aspose.Diagram-FOSS-for-Java/blob/master/LICENSE</url>
-            <distribution>repo</distribution>
-        </license>
-    </licenses>
-
-    <developers>
-        <developer>
-            <id>aspose</id>
-            <name>Aspose</name>
-            <organizationUrl>https://www.aspose.org</organizationUrl>
-        </developer>
-    </developers>
-
-    <scm>
-        <connection>scm:git:git://github.com/aspose-diagram-foss/Aspose.Diagram-FOSS-for-Java.git</connection>
-        <developerConnection>scm:git:ssh://github.com/aspose-diagram-foss/Aspose.Diagram-FOSS-for-Java.git</developerConnection>
-        <url>https://github.com/aspose-diagram-foss/Aspose.Diagram-FOSS-for-Java.git</url>
-    </scm>
+    <license><name>MIT License</name><url>https://opensource.org/licenses/MIT</url><distribution>repo</distribution></license>
+  </licenses>
+  <developers>
+    <developer><name>Aspose</name><organization>Aspose Pty Ltd</organization><organizationUrl>https://www.aspose.com/</organizationUrl></developer>
+  </developers>
+  <scm>
+    <url>https://github.com/aspose-diagram-foss/Aspose.Diagram-FOSS-for-Java</url>
+    <connection>scm:git:https://github.com/aspose-diagram-foss/Aspose.Diagram-FOSS-for-Java.git</connection>
+    <developerConnection>scm:git:https://github.com/aspose-diagram-foss/Aspose.Diagram-FOSS-for-Java.git</developerConnection>
+  </scm>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.build.outputTimestamp>2026-12-28T07:27:59Z</project.build.outputTimestamp>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
   </properties>
 
   <dependencies>
-    <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.13.2</version>
-      <scope>test</scope>
-    </dependency>
+    <dependency><groupId>junit</groupId><artifactId>junit</artifactId><version>4.13.2</version><scope>test</scope></dependency>
   </dependencies>
 
   <build>
+    <sourceDirectory>src/main/java</sourceDirectory>
+    <testSourceDirectory>src/test/java</testSourceDirectory>
+    <testResources>
+      <testResource><directory>src/test/resources</directory></testResource>
+    </testResources>
+    <resources>
+      <resource><directory>src/main/resources</directory></resource>
+    </resources>
     <plugins>
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.13.0</version>
+        <artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version>
+        <configuration>
+          <source>1.8</source><target>1.8</target><encoding>UTF-8</encoding><fork>true</fork>
+          <meminitial>512m</meminitial><maxmem>1500m</maxmem><showWarnings>false</showWarnings><debug>true</debug>
+          <compilerArgs><arg>-Xmaxerrs</arg><arg>100000</arg><arg>-Xmaxwarns</arg><arg>0</arg></compilerArgs>
+          <excludes></excludes>
+        </configuration>
       </plugin>
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.2.5</version>
+        <artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version>
+      </plugin>
+      <plugin>
+        <artifactId>maven-jar-plugin</artifactId><version>3.4.1</version>
+        <configuration><archive>
+          <addMavenDescriptor>false</addMavenDescriptor>
+          <manifestEntries>
+            <Implementation-Title>Aspose.Diagram FOSS for Java</Implementation-Title>
+            <Implementation-Vendor>Aspose Pty Ltd</Implementation-Vendor>
+            <Implementation-Version>${project.version}</Implementation-Version>
+          </manifestEntries>
+        </archive></configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-source-plugin</artifactId><version>3.4.0</version>
+        <executions><execution><id>attach-sources</id><goals><goal>jar-no-fork</goal></goals></execution></executions>
+      </plugin>
+      <plugin>
+        <artifactId>maven-javadoc-plugin</artifactId><version>3.12.0</version>
+        <configuration><outputDirectory>${project.build.directory}/apidocs</outputDirectory><failOnError>false</failOnError><quiet>true</quiet><additionalOptions><additionalOption>-Xdoclint:none</additionalOption></additionalOptions></configuration>
+        <executions><execution><id>attach-javadocs</id><goals><goal>jar</goal></goals></execution></executions>
+      </plugin>
+      <plugin>
+        <artifactId>maven-gpg-plugin</artifactId><version>3.2.8</version>
+        <configuration><keyname>E176D5CBCA1DCC62</keyname><passphraseEnvName>GPG_PASSPHRASE</passphraseEnvName></configuration>
+        <executions><execution><id>sign-artifacts</id><phase>verify</phase><goals><goal>sign</goal></goals></execution></executions>
+      </plugin>
+      <plugin>
+        <groupId>org.sonatype.central</groupId><artifactId>central-publishing-maven-plugin</artifactId><version>0.11.0</version><extensions>true</extensions>
+        <configuration><publishingServerId>central</publishingServerId><autoPublish>true</autoPublish><waitUntil>published</waitUntil><waitMaxTime>3600</waitMaxTime></configuration>
       </plugin>
     </plugins>
   </build>
