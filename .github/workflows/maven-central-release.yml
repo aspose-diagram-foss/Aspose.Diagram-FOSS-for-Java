@@ -405,6 +405,11 @@ jobs:
               --repo "${{ github.repository }}" --clobber && break
             echo "gh release upload attempt $i failed, retrying..."; sleep 5
           done
+          gh release view "$TAG" --repo "${{ github.repository }}" --json assets --jq ".assets[].name" \
+            | grep -qx "maven-central-published.marker" || {
+            echo "::error::maven-central-published.marker was not found on $TAG after 3 upload attempts -- a re-run of this workflow will not be recognized as already published."
+            exit 1
+          }
 
       - name: Attach jars, signatures and checksums to the GitHub Release
         if: needs.guard.outputs.already_published != 'true'
